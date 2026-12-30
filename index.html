@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Colosseum, rebuilt</title>
+<meta name="claude:search" content="An interactive 3D model of the Colosseum in Rome. Drag a timeline to take it from today's ruin back to the complete Flavian Amphitheatre of about AD 90, stone by stone. Orbit it, stand in the arena, the emperor's box or a corridor, cut a section, compare then and now side by side, and change the hour. Full-screen WebGL scene above a dark red control panel. Also called a virtual reconstruction or then-and-now model.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Forum&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" tabindex="0" aria-label="3D model of the Colosseum. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="split" role="slider" tabindex="0" aria-label="Divider between today and the complete building" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><b>Today</b><i></i><b>About AD 90</b></div>
+  <header>
+    <h1>The Colosseum, rebuilt</h1>
+    <p id="hint">Drag to turn. Scroll or pinch to move closer.</p>
+  </header>
+  <button id="about" type="button" aria-label="About the model">About</button>
+  <p id="wait">Laying out 80 arches…</p>
+</main>
+
+<section id="panel" aria-label="Controls">
+  <div class="tools">
+    <div id="views" role="group" aria-label="Where to stand">
+      <button type="button" data-v="outside" aria-pressed="true">Outside</button><button type="button" data-v="above" aria-pressed="false">Above</button><button type="button" data-v="gallery" aria-pressed="false">Top seats</button><button type="button" data-v="box" aria-pressed="false">Emperor’s box</button><button type="button" data-v="arena" aria-pressed="false">Arena</button><button type="button" data-v="corridor" aria-pressed="false">Corridor</button>
+    </div>
+    <div id="layers" role="group" aria-label="What to show">
+      <button type="button" data-v="compare" aria-pressed="false">Then and now</button><button type="button" data-v="cut" aria-pressed="false">Cutaway</button><button type="button" data-v="labels" aria-pressed="true">Labels</button><button type="button" data-v="awning" aria-pressed="true">Awning</button><button type="button" data-v="crowd" aria-pressed="true">Crowd</button>
+    </div>
+    <label for="hour">Time of day <input id="hour" type="range" min="6.6" max="18.4" step="0.05" value="15.4"></label>
+  </div>
+  <div class="story">
+    <button id="play" type="button">Rebuild it</button>
+    <div class="caption" aria-live="polite"><h2 id="name">Today</h2><p id="text"></p></div>
+    <div class="track"><input id="time" type="range" min="0" max="1000" value="0" aria-label="From today’s ruin to the complete building"><div id="stops" role="group" aria-label="Stages of the rebuild"></div></div>
+  </div>
+</section>
+
+<dialog id="notes" aria-labelledby="notes-title">
+  <h2 id="notes-title" tabindex="-1">About the model</h2>
+  <p>Every stone is generated from measurements and rules. There are no scans and no photographs in it, so treat it as an informed reconstruction and not a survey.</p>
+  <h3>Taken from published figures</h3>
+  <ul>
+    <li>Plan of 189 by 156 metres, outer wall 48.5 metres high, 80 arches on each of three storeys.</li>
+    <li>Ground-floor arches 4.2 metres wide and 7.05 metres high. Upper arches about 6.45 metres high.</li>
+    <li>Doric, Ionic and Corinthian half-columns, then a solid attic with windows and 240 masts.</li>
+    <li>The outer wall survives for 33 of 80 arches on the north, between buttresses of the early 1800s.</li>
+    <li>On the south, travertine blocks laid by 2026 mark where the lost piers stood.</li>
+  </ul>
+  <h3>Reasoned or guessed</h3>
+  <ul>
+    <li>Published arena sizes disagree: 87 by 55, 83 by 48 and 76 by 44 metres. This model comes out near 83 by 50.</li>
+    <li>The thickness of the inner walls, the exact number of seat rows and the height of the top gallery are estimates.</li>
+    <li>Nobody knows exactly how the awning was rigged, how it was coloured, or which statues stood in the arches.</li>
+    <li>The broken edges follow the real outline by eye. Individual missing stones are random.</li>
+    <li>The rebuild order is a clear teaching sequence. On site, several stages overlapped. The arena opened in AD 80, before the cellars were finished.</li>
+    <li>Streets, houses, hills and trees around the building are a schematic backdrop.</li>
+  </ul>
+  <h3>Sources</h3>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Colosseum">Wikipedia, Colosseum</a></li>
+    <li><a href="https://the-colosseum.net/wp/en/numbers/">The-Colosseum.net, Numbers</a></li>
+    <li><a href="https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/06/10/ancient-colosseum-in-rome-receives-modern-restoration-returning-it-to-original-layout">ASCE, restoration of the southern side, June 2026</a></li>
+    <li><a href="https://www.wantedinrome.com/news/romes-colosseum-installs-new-paving-to-evoke-lost-outer-ring.html">Wanted in Rome, new paving for the lost outer ring, February 2026</a></li>
+  </ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/stone.js"></script>
+<script src="js/build.js"></script>
+<script src="js/world.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
